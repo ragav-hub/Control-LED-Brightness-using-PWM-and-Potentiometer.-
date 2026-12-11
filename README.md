@@ -18,9 +18,11 @@ To control the brightness of an LED using a Potentiometer and PWM (Pulse Width M
 
 # Circuit Diagram
 
----
-To upload
----
+<img width="386" height="398" alt="image" src="https://github.com/user-attachments/assets/7d2eda16-0a3c-47b0-a408-edcda492690d" />
+
+<img width="386" height="398" alt="image" src="https://github.com/user-attachments/assets/2009d736-0ad6-4373-a223-2eac17446a4e" />
+
+
 
 # Procedure
 
@@ -69,11 +71,45 @@ To upload
 
 # Program
 
----
-To upload
----
+```
+// Control LED Brightness using PWM and Potentiometer
+
+const int potPin = A0;     // Potentiometer connected to A0
+const int ledPin = 9;      // PWM pin connected to LED
+
+int potValue = 0;
+int brightness = 0;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  // Read potentiometer value (0 to 1023)
+  potValue = analogRead(potPin);
+
+  // Convert to PWM range (0 to 255)
+  brightness = map(potValue, 0, 1023, 0, 255);
+
+  // Set LED brightness
+  analogWrite(ledPin, brightness);
+
+  // Display values on Serial Monitor
+  Serial.print("Potentiometer: ");
+  Serial.print(potValue);
+  Serial.print("  Brightness: ");
+  Serial.println(brightness);
+
+  delay(10);
+}
+```
+
 
 # Observation
+
+<img width="1600" height="719" alt="image" src="https://github.com/user-attachments/assets/4909464e-db67-4b27-8ac9-8ddeb163d360" />
 
 
 # Result
